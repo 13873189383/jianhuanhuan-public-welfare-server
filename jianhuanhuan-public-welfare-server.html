@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-color-mode="dark" data-dark-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公益服务器 · Minecraft</title>
+<style>
+  /* ===== GitHub Dark Theme ===== */
+  :root {
+    --color-canvas-default: #0d1117;
+    --color-canvas-subtle: #161b22;
+    --color-canvas-inset: #010409;
+    --color-border-default: #30363d;
+    --color-border-muted: #21262d;
+    --color-accent-fg: #58a6ff;
+    --color-accent-emphasis: #1f6feb;
+    --color-success-fg: #3fb950;
+    --color-success-emphasis: #238636;
+    --color-danger-fg: #f85149;
+    --color-warning-fg: #d29922;
+    --color-fg-default: #e6edf3;
+    --color-fg-muted: #8b949e;
+    --color-fg-subtle: #6e7681;
+    --color-neutral-muted: rgba(110,118,129,0.4);
+    --color-scale-gray-7: #6e7681;
+    --color-primer-shadow-inset: inset 0 1px 0 rgba(255,255,255,0.03);
+    --color-primer-shadow-highlight: inset 0 1px 0 rgba(255,255,255,0.08);
+    --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    background: var(--color-canvas-default);
+    color: var(--color-fg-default);
+    min-height: 100vh;
+    line-height: 1.5;
+    font-size: 14px;
+  }
+
+  /* ===== Header / Nav ===== */
+  .Header {
+    background: var(--color-canvas-subtle);
+    border-bottom: 1px solid var(--color-border-default);
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+  }
+
+  .Header-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--color-fg-default);
+    text-decoration: none;
+  }
+
+  .Header-item:hover { opacity: 0.85; }
+
+  .octicon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .header-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  .Header nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-left: 24px;
+  }
+
+  .Header nav a {
+    color: var(--color-fg-default);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.15s;
+  }
+
+  .Header nav a:hover {
+    border-bottom-color: var(--color-fg-muted);
+  }
+
+  .Header nav a.active {
+    border-bottom-color: var(--color-accent-fg);
+    color: var(--color-fg-default);
+  }
+
+  /* ===== Main Layout ===== */
+  .container-xl {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .Layout {
+    display: flex;
+    gap: 24px;
+    padding: 24px 0;
+  }
+
+  .Layout-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .Layout-sidebar {
+    width: 296px;
+    flex-shrink: 0;
+  }
+
+  /* ===== Repo Header ===== */
+  .repo-header {
+    border-bottom: 1px solid var(--color-border-default);
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+  }
+
+  .repo-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .repo-title-row .Label {
+    font-size: 12px;
+    padding: 0 7px;
+    border-radius: 2em;
+    border: 1px solid var(--color-border-default);
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--color-fg-muted);
+  }
+
+  .repo-title-row .Label--success {
+    color: var(--color-success-fg);
+    border-color: rgba(63,185,80,0.4);
+  }
+
+  h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--color-fg-default);
+  }
+
+  .f3-light {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--color-fg-muted);
+    margin-top: 4px;
+  }
+
+  /* ===== Buttons ===== */
+  .BtnGroup {
+    display: flex;
+    gap: 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 20px;
+    border-radius: 6px;
+    border: 1px solid var(--color-border-default);
+    background: var(--color-canvas-subtle);
+    color: var(--color-fg-default);
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all .2s cubic-bezier(.3,0,.5,1);
+    font-family: inherit;
+  }
+
+  .btn:hover {
+    background: var(--color-border-muted);
+  }
+
+  .btn:active {
+    background: var(--color-neutral-muted);
+  }
+
+  .btn-primary {
+    background: var(--color-success-emphasis);
+    border-color: rgba(240,246,252,0.1);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: #2ea043;
+  }
+
+  .btn .Counter {
+    display: inline-block;
+    min-width: 20px;
+    padding: 0 6px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    text-align: center;
+    border-radius: 2em;
+    background: var(--color-neutral-muted);
+    color: var(--color-fg-default);
+  }
+
+  .btn-primary .Counter {
+    background: rgba(0,0,0,0.2);
+  }
+
+  .repo-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* ===== Tab Nav ===== */
+  .UnderlineNav {
+    display: flex;
+    border-bottom: 1px solid var(--color-border-default);
+    margin-bottom: 24px;
+    overflow-x: auto;
+  }
+
+  .UnderlineNav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--color-fg-muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .UnderlineNav-item:hover {
+    color: var(--color-fg-default);
+    border-bottom-color: var(--color-neutral-muted);
+  }
+
+  .UnderlineNav-item.selected {
+    color: var(--color-fg-default);
+    font-weight: 600;
+    border-bottom-color: var(--color-accent-fg);
+  }
+
+  .UnderlineNav-octicon {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+
+  .Counter {
+    display: inline-block;
+    min-width: 20px;
+    padding: 0 6px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    text-align: center;
+    border-radius: 2em;
+    background: var(--color-neutral-muted);
+    color: var(--color-fg-muted);
+  }
+
+  /* ===== README Box ===== */
+  .Box {
+    background: var(--color-canvas-default);
+    border: 1px solid var(--color-border-default);
+    border-radius: 6px;
+  }
+
+  .Box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    background: var(--color-canvas-subtle);
+    border-bottom: 1px solid var(--color-border-default);
+    border-radius: 6px 6px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    gap: 8px;
+  }
+
+  .Box-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .Box-body {
+    padding: 32px;
+  }
+
+  /* Markdown-style README */
+  .markdown-body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    word-wrap: break-word;
+  }
+
+  .markdown-body h1 {
+    font-size: 2em;
+    font-weight: 600;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--color-border-muted);
+    margin-bottom: 16px;
+    margin-top: 0;
+    color: var(--color-fg-default);
+  }
+
+  .markdown-body h2 {
+    font-size: 1.5em;
+    font-weight: 600;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--color-border-muted);
+    margin: 24px 0 16px;
+    color: var(--color-fg-default);
+  }
+
+  .markdown-body h3 {
+    font-size: 1.25em;
+    font-weight: 600;
+    margin: 24px 0 16px;
+    color: var(--color-fg-default);
+  }
+
+  .markdown-body p {
+    margin-bottom: 16px;
+    color: var(--color-fg-default);
+  }
+
+  .markdown-body strong {
+    font-weight: 600;
+  }
+
+  .markdown-body a {
+    color: var(--color-accent-fg);
+    text-decoration: none;
+  }
+
+  .markdown-body a:hover {
+    text-decoration: underline;
+  }
+
+  .markdown-body code {
+    background: var(--color-neutral-muted);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 85%;
+    color: var(--color-fg-default);
+  }
+
+  .markdown-body pre {
+    background: var(--color-canvas-subtle);
+    border: 1px solid var(--color-border-default);
+    border-radius: 6px;
+    padding: 16px;
+    overflow-x: auto;
+    margin-bottom: 16px;
+    font-family: var(--font-mono);
+    font-size: 85%;
+    line-height: 1.45;
+  }
+
+  .markdown-body pre code {
+    background: none;
+    padding: 0;
+    font-size: 100%;
+  }
+
+  .markdown-body ul, .markdown-body ol {
+    margin-bottom: 16px;
+    padding-left: 2em;
+  }
+
+  .markdown-body li {
+    margin-bottom: 4px;
+  }
+
+  .markdown-body li + li {
+    margin-top: 4px;
+  }
+
+  .markdown-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    display: block;
+    overflow-x: auto;
+  }
+
+  .markdown-body table th,
+  .markdown-body table td {
+    padding: 6px 13px;
+    border: 1px solid var(--color-border-default);
+    text-align: left;
+  }
+
+  .markdown-body table th {
+    font-weight: 600;
+    background: var(--color-canvas-subtle);
+  }
+
+  .markdown-body table tr:nth-child(even) {
+    background: var(--color-canvas-subtle);
+  }
+
+  .markdown-body blockquote {
+    padding: 0 1em;
+    color: var(--color-fg-muted);
+    border-left: 0.25em solid var(--color-border-default);
+    margin-bottom: 16px;
+  }
+
+  .markdown-body hr {
+    border: 0;
+    height: 1px;
+    background: var(--color-border-muted);
+    margin: 24px 0;
+  }
+
+  .markdown-body .badge-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .markdown-body img.badge-img {
+    display: inline-block;
+  }
+
+  /* Copy button in code */
+  .code-block-wrapper {
+    position: relative;
+  }
+
+  .code-block-wrapper .btn-clipboard {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+  }
+
+  /* ===== Sidebar ===== */
+  .sidebar-section {
+    margin-bottom: 24px;
+  }
+
+  .sidebar-heading {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-fg-muted);
+    text-transform: none;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .sidebar-list {
+    list-style: none;
+  }
+
+  .sidebar-list li {
+    margin-bottom: 2px;
+  }
+
+  .sidebar-list a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: var(--color-accent-fg);
+    text-decoration: none;
+    font-size: 12px;
+    transition: background 0.15s;
+  }
+
+  .sidebar-list a:hover {
+    background: var(--color-canvas-subtle);
+  }
+
+  .sidebar-list a svg {
+    width: 16px;
+    height: 16px;
+    fill: var(--color-fg-muted);
+    flex-shrink: 0;
+  }
+
+  .sidebar-list a .color-fg-muted {
+    color: var(--color-fg-muted);
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 768px) {
+    .Layout {
+      flex-direction: column;
+    }
+    .Layout-sidebar {
+      width: 100%;
+      order: -1;
+    }
+    .Box-body {
+      padding: 16px;
+    }
+    .Header {
+      padding: 0 16px;
+      height: 56px;
+    }
+    .Header nav {
+      gap: 12px;
+      margin-left: 12px;
+      overflow-x: auto;
+    }
+    .container-xl {
+      padding: 0 16px;
+    }
+    .repo-actions {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="Header">
+  <a href="#" class="Header-item">
+    <img src="https://cdn.phototourl.com/free/2026-06-14-dd0912f8-962a-4ea8-b480-ad3ebd833bbc.jpg" alt="简合欢" class="header-logo">
+    简合欢
+  </a>
+  <nav>
+    <a href="#" class="active">📖 概览</a>
+    <a href="#join">👥 加入社区</a>
+    <a href="#info">📋 服务器信息</a>
+    <a href="#start">🚀 快速开始</a>
+    <a href="免责声明.html">📜 免责声明</a>
+  </nav>
+</header>
+
+<div class="container-xl">
+  <div class="Layout">
+
+    <!-- ===== MAIN ===== -->
+    <main class="Layout-main">
+
+      <!-- Repo Header -->
+      <div class="repo-header">
+        <div class="repo-title-row">
+          <h1>简合欢公益服务器</h1>
+          <span class="Label Label--success">🌱 Public Welfare</span>
+        </div>
+        <p class="f3-light">纯公益 Minecraft 服务器 · Littleskin 外置登录 · 温馨社区</p>
+        <div class="repo-actions">
+          <a class="btn btn-primary" href="#start">
+            ⭐ 开始游玩
+          </a>
+          <a class="btn" href="https://qm.qq.com/q/748408850" target="_blank" rel="noopener">
+            💬 QQ群 <span class="Counter">748408850</span>
+          </a>
+          <a class="btn" href="https://discord.gg/5Jxc7Nm5P" target="_blank" rel="noopener">
+            🎮 Discord
+          </a>
+          <a class="btn" href="https://www.reddit.com/r/rencai2912_server/s/iqsK9BDRJD" target="_blank" rel="noopener">
+            🔶 Reddit
+          </a>
+          <a class="btn" href="https://yb.tencent.com/gp/i/JESAvz3oYRMx" target="_blank" rel="noopener">
+            🤖 元宝
+          </a>
+          <a class="btn" href="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEVoJJqMhZz5C7rVP_KVNuscHqEIYwW9gACwCUAAoLBkVWhVrm_wD-O5DwE.jpg" target="_blank" rel="noopener">
+            🕊️ 飞书
+          </a>
+          <a class="btn" href="https://groups.io/g/rencai2912/" target="_blank" rel="noopener">
+            📨 Groups.io
+          </a>
+          <a class="btn" href="免责声明.html">
+            📜 免责声明
+          </a>
+        </div>
+      </div>
+
+      <!-- Tab Nav -->
+      <nav class="UnderlineNav">
+        <a href="#" class="UnderlineNav-item selected">
+          <svg class="UnderlineNav-octicon" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
+          README.md
+        </a>
+        <a href="#info" class="UnderlineNav-item">📋 服务器信息</a>
+        <a href="#join" class="UnderlineNav-item">👥 加入社区 <span class="Counter">6</span></a>
+      </nav>
+
+      <!-- README -->
+      <div class="Box">
+        <div class="Box-header">
+          <div class="Box-header-left">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="var(--color-fg-muted)"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
+            README.md
+          </div>
+          <span style="font-size:12px;color:var(--color-fg-muted);font-weight:400;">{{ lines }} lines</span>
+        </div>
+        <div class="Box-body">
+          <article class="markdown-body">
+
+<h1 id="jianhehuan">🌿 简合欢公益服务器</h1>
+
+<div style="display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;">
+  <span style="display:inline-block;padding:2px 8px;background:var(--color-success-emphasis);color:#fff;border-radius:2em;font-size:12px;font-weight:500;">公益</span>
+  <span style="display:inline-block;padding:2px 8px;background:var(--color-canvas-subtle);color:var(--color-fg-muted);border:1px solid var(--color-border-default);border-radius:2em;font-size:12px;">Java Edition</span>
+  <span style="display:inline-block;padding:2px 8px;background:var(--color-canvas-subtle);color:var(--color-fg-muted);border:1px solid var(--color-border-default);border-radius:2em;font-size:12px;">1.8 ~ 1.21.2</span>
+  <span style="display:inline-block;padding:2px 8px;background:var(--color-canvas-subtle);color:var(--color-fg-muted);border:1px solid var(--color-border-default);border-radius:2em;font-size:12px;">Littleskin</span>
+</div>
+
+<blockquote>
+  <p>⚡ 一个纯公益、无付费的 Minecraft 生存服务器。由社区志愿者维护，所有玩家平等游玩。使用 Littleskin 外置登录系统，保护你的账号安全。</p>
+</blockquote>
+
+<h2 id="connect">🔗 连接服务器</h2>
+
+<div class="code-block-wrapper">
+  <pre><code id="server-ip">play.simpfun.cn:12754</code></pre>
+  <button class="btn btn-clipboard" onclick="copyIP()" id="copyBtn" style="position:absolute;top:8px;right:8px;">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z"/><path fill-rule="evenodd" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z"/></svg>
+  </button>
+</div>
+
+<h2 id="features">✨ 服务器特色</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>特性</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>🏠 <strong>纯公益运营</strong></td>
+      <td>没有任何付费项目、VIP 或充值渠道。所有玩家拥有相同的游戏体验</td>
+    </tr>
+    <tr>
+      <td>🔐 <strong>Littleskin 外置登录</strong></td>
+      <td>使用 Littleskin 认证系统，支持自定义皮肤，账号安全无忧</td>
+    </tr>
+    <tr>
+      <td>🌍 <strong>广泛版本支持</strong></td>
+      <td>支持 Java Edition <strong>1.8</strong> 至 <strong>1.21.2</strong>，多版本玩家可以一起游戏</td>
+    </tr>
+    <tr>
+      <td>👥 <strong>活跃社区</strong></td>
+      <td>QQ群、Reddit、Discord 多平台交流，随时找到一起玩的小伙伴</td>
+    </tr>
+    <tr>
+      <td>🛡️ <strong>友好环境</strong></td>
+      <td>志愿者团队维护，积极处理破坏行为，营造和谐的生存氛围</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="start">🚀 快速开始</h2>
+
+<ol>
+  <li>打开 Minecraft Java Edition（版本 <strong>1.8 ~ 1.21.2</strong>）</li>
+  <li>配置 <strong>Littleskin 外置登录</strong>（如未注册请前往 <a href="https://littleskin.cn" target="_blank" rel="noopener">littleskin.cn</a>）</li>
+  <li>添加服务器地址：<code>play.simpfun.cn:12754</code></li>
+  <li>加入服务器，开始你的冒险！</li>
+</ol>
+
+<h2 id="join">👥 加入社区</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>平台</th>
+      <th>链接 / ID</th>
+      <th>加入</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>💬 <strong>QQ 群</strong></td>
+      <td><code>748408850</code></td>
+      <td><a href="https://qm.qq.com/q/748408850" target="_blank" rel="noopener">加入群聊 →</a></td>
+    </tr>
+    <tr>
+      <td>🎮 <strong>Discord</strong></td>
+      <td><code>discord.gg/5Jxc7Nm5P</code></td>
+      <td><a href="https://discord.gg/5Jxc7Nm5P" target="_blank" rel="noopener">加入服务器 →</a></td>
+    </tr>
+    <tr>
+      <td>🔶 <strong>Reddit</strong></td>
+      <td><code>r/rencai2912_server</code></td>
+      <td><a href="https://www.reddit.com/r/rencai2912_server/s/iqsK9BDRJD" target="_blank" rel="noopener">访问社区 →</a></td>
+    </tr>
+    <tr>
+      <td>🤖 <strong>元宝</strong></td>
+      <td><code>腾讯元宝 AI</code></td>
+      <td><a href="https://yb.tencent.com/gp/i/JESAvz3oYRMx" target="_blank" rel="noopener">开始对话 →</a></td>
+    </tr>
+    <tr>
+      <td>🕊️ <strong>飞书</strong></td>
+      <td><code>飞书群</code></td>
+      <td><a href="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEVoJJqMhZz5C7rVP_KVNuscHqEIYwW9gACwCUAAoLBkVWhVrm_wD-O5DwE.jpg" target="_blank" rel="noopener">扫码加入 →</a></td>
+    </tr>
+    <tr>
+      <td>📨 <strong>Groups.io</strong></td>
+      <td><code>rencai2912@groups.io</code></td>
+      <td><a href="https://groups.io/g/rencai2912/" target="_blank" rel="noopener">访问社区 →</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="info">📋 服务器信息</h2>
+
+<table>
+  <tbody>
+    <tr><td><strong>服务器地址</strong></td><td><code>play.simpfun.cn:12754</code></td></tr>
+    <tr><td><strong>游戏版本</strong></td><td>Java Edition <strong>1.8 ~ 26.1.2</strong></td></tr>
+    <tr><td><strong>登录方式</strong></td><td>Littleskin 外置登录</td></tr>
+    <tr><td><strong>服务器类型</strong></td><td>公益生存服</td></tr>
+    <tr><td><strong>运营性质</strong></td><td>纯公益 · 无任何付费</td></tr>
+    <tr><td><strong>QQ 群</strong></td><td>748408850</td></tr>
+    <tr><td><strong>Discord</strong></td><td><a href="https://discord.gg/5Jxc7Nm5P" target="_blank" rel="noopener">discord.gg/5Jxc7Nm5P</a></td></tr>
+    <tr><td><strong>Reddit</strong></td><td><a href="https://www.reddit.com/r/rencai2912_server/s/iqsK9BDRJD" target="_blank" rel="noopener">r/rencai2912_server</a></td></tr>
+    <tr><td><strong>元宝</strong></td><td><a href="https://yb.tencent.com/gp/i/JESAvz3oYRMx" target="_blank" rel="noopener">腾讯元宝 AI</a></td></tr>
+    <tr><td><strong>飞书</strong></td><td><a href="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEVoJJqMhZz5C7rVP_KVNuscHqEIYwW9gACwCUAAoLBkVWhVrm_wD-O5DwE.jpg" target="_blank" rel="noopener">飞书群二维码</a></td></tr>
+    <tr><td><strong>Groups.io</strong></td><td><a href="https://groups.io/g/rencai2912/" target="_blank" rel="noopener">rencai2912@groups.io</a></td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<p style="text-align:center;color:var(--color-fg-muted);">
+  Made with ❤️ by 简合欢社区 · 纯公益 Minecraft 服务器
+</p>
+
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="Layout-sidebar">
+      <div class="sidebar-section">
+        <h3 class="sidebar-heading">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="var(--color-fg-muted)"><path fill-rule="evenodd" d="M0 1.75A.75.75 0 01.75 1h4.253c1.227 0 2.317.59 3 1.501A3.744 3.744 0 0111.006 1h4.245a.75.75 0 01.75.75v10.5a.75.75 0 01-.75.75h-4.507a2.25 2.25 0 00-1.591.659l-.622.621a.75.75 0 01-1.06 0l-.622-.621A2.25 2.25 0 005.258 13H.75a.75.75 0 01-.75-.75V1.75zm8.755 3a2.25 2.25 0 012.25-2.25H14.5v9h-3.757c-.71 0-1.4.201-1.992.572l.004-7.322zm-1.504 7.324L7.26 4.752A2.25 2.25 0 019.502 2.5H14.5v9H9.255a3.75 3.75 0 00-1.994.574zM5.758 2.5h-3.5a.25.25 0 00-.25.25v10.5c0 .138.112.25.25.25h3.5c.984 0 1.9.34 2.627.912L8.38 4.752c-.726-.572-1.643-.908-2.627-.912l-.002-1.34z"/></svg>
+          About
+        </h3>
+        <p style="font-size:12px;color:var(--color-fg-muted);line-height:1.6;margin-bottom:12px;">
+          纯公益 Minecraft 服务器，Littleskin 外置登录，支持 1.8 ~ 1.21.2 版本。
+        </p>
+        <ul class="sidebar-list">
+          <li><a href="#start"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 0a8 8 0 100 16A8 8 0 008 0zM4.5 7.5a.5.5 0 000 1h5.793l-2.147 2.146a.5.5 0 00.708.708l3-3a.5.5 0 000-.708l-3-3a.5.5 0 10-.708.708L10.293 7.5H4.5z"/></svg> <span class="color-fg-muted">快速开始</span></a></li>
+          <li><a href="#info"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M0 1.75A.75.75 0 01.75 1h4.253c1.227 0 2.317.59 3 1.501A3.744 3.744 0 0111.006 1h4.245a.75.75 0 01.75.75v10.5a.75.75 0 01-.75.75h-4.507a2.25 2.25 0 00-1.591.659l-.622.621a.75.75 0 01-1.06 0l-.622-.621A2.25 2.25 0 005.258 13H.75a.75.75 0 01-.75-.75V1.75z"/></svg> <span class="color-fg-muted">服务器信息</span></a></li>
+          <li><a href="#join"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.5 14.5c0-1.667 1.667-3 3.75-3h5.5c2.083 0 3.75 1.333 3.75 3a.75.75 0 01-1.5 0c0-1-1-1.5-2.25-1.5h-5.5c-1.25 0-2.25.5-2.25 1.5a.75.75 0 01-1.5 0zM5.25 6a2.75 2.75 0 100-5.5 2.75 2.75 0 000 5.5zm5.5 0a2.75 2.75 0 100-5.5 2.75 2.75 0 000 5.5z"/></svg> <span class="color-fg-muted">加入社区</span></a></li>
+          <li><a href="免责声明.html"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M0 1.75A.75.75 0 01.75 1h4.253c1.227 0 2.317.59 3 1.501A3.744 3.744 0 0111.006 1h4.245a.75.75 0 01.75.75v10.5a.75.75 0 01-.75.75h-4.507a2.25 2.25 0 00-1.591.659l-.622.621a.75.75 0 01-1.06 0l-.622-.621A2.25 2.25 0 005.258 13H.75a.75.75 0 01-.75-.75V1.75z"/></svg> <span class="color-fg-muted">免责声明</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-heading">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="var(--color-fg-muted)"><path d="M8 0a8 8 0 100 16A8 8 0 008 0zM4.5 7.5a.5.5 0 000 1h7a.5.5 0 000-1h-7z"/></svg>
+          版本支持
+        </h3>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;">
+          <span style="display:inline-block;padding:0 7px;border:1px solid var(--color-border-default);border-radius:2em;font-size:11px;color:var(--color-fg-muted);line-height:22px;">1.8-26.1.2
+		  </span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-heading">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="var(--color-fg-muted)"><path fill-rule="evenodd" d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
+          社区
+        </h3>
+        <ul class="sidebar-list">
+          <li><a href="https://qm.qq.com/q/748408850" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.5 14.5c0-1.667 1.667-3 3.75-3h5.5c2.083 0 3.75 1.333 3.75 3a.75.75 0 01-1.5 0c0-1-1-1.5-2.25-1.5h-5.5c-1.25 0-2.25.5-2.25 1.5a.75.75 0 01-1.5 0zM5.25 6a2.75 2.75 0 100-5.5 2.75 2.75 0 000 5.5zm5.5 0a2.75 2.75 0 100-5.5 2.75 2.75 0 000 5.5z"/></svg>
+            QQ 群: 748408850
+          </a></li>
+          <li><a href="https://discord.gg/5Jxc7Nm5P" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 0a8 8 0 100 16A8 8 0 008 0zM4.5 7.5a.5.5 0 000 1h7a.5.5 0 000-1h-7z"/></svg>
+            Discord 服务器
+          </a></li>
+          <li><a href="https://www.reddit.com/r/rencai2912_server/s/iqsK9BDRJD" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M0 1.75A.75.75 0 01.75 1h4.253c1.227 0 2.317.59 3 1.501A3.744 3.744 0 0111.006 1h4.245a.75.75 0 01.75.75v10.5a.75.75 0 01-.75.75h-4.507a2.25 2.25 0 00-1.591.659l-.622.621a.75.75 0 01-1.06 0l-.622-.621A2.25 2.25 0 005.258 13H.75a.75.75 0 01-.75-.75V1.75z"/></svg>
+            Reddit 社区
+          </a></li>
+          <li><a href="https://yb.tencent.com/gp/i/JESAvz3oYRMx" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 0a8 8 0 100 16A8 8 0 008 0zM4.5 7.5a.5.5 0 000 1h7a.5.5 0 000-1h-7z"/></svg>
+            元宝 AI
+          </a></li>
+          <li><a href="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEVoJJqMhZz5C7rVP_KVNuscHqEIYwW9gACwCUAAoLBkVWhVrm_wD-O5DwE.jpg" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.5 14.5c0-1.667 1.667-3 3.75-3h5.5c2.083 0 3.75 1.333 3.75 3a.75.75 0 01-1.5 0c0-1-1-1.5-2.25-1.5h-5.5c-1.25 0-2.25.5-2.25 1.5a.75.75 0 01-1.5 0zM5.25 6a2.75 2.75 0 100-5.5 2.75 2.75 0 000 5.5zm5.5 0a2.75 2.75 0 100-5.5 2.75 2.75 0 000 5.5z"/></svg>
+            飞书群
+          </a></li>
+          <li><a href="https://groups.io/g/rencai2912/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.75 2A1.75 1.75 0 000 3.75v.736a.75.75 0 000 .027v7.737C0 13.216 1.784 15 3.75 15h8.5A1.75 1.75 0 0014 13.25v-8.5A1.75 1.75 0 0012.25 3h-8.5A1.75 1.75 0 001 4.75v5.5c0 .966.784 1.75 1.75 1.75h3.5a.75.75 0 000-1.5h-3.5a.25.25 0 01-.25-.25v-5.5a.25.25 0 01.25-.25h8.5a.25.25 0 01.25.25v5.5a.25.25 0 01-.25.25h-.75a.75.75 0 000 1.5h.75c.966 0 1.75-.784 1.75-1.75v-5.5A1.75 1.75 0 0012.25 3h-8.5z"/></svg>
+            Groups.io
+          </a></li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<script>
+function copyIP() {
+  const ip = document.getElementById('server-ip').textContent;
+  const btn = document.getElementById('copyBtn');
+  navigator.clipboard.writeText(ip).then(() => {
+    const origHTML = btn.innerHTML;
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="var(--color-success-fg)"><path fill-rule="evenodd" d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg>';
+    setTimeout(() => { btn.innerHTML = origHTML; }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>
